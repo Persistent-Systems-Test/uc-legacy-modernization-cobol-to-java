@@ -1,0 +1,78 @@
+spring:
+  application:
+    name: carddemo-batch
+  datasource:
+    url: jdbc:postgresql://localhost:5432/carddemo
+    username: ${DB_USERNAME:carddemo}
+    password: ${DB_PASSWORD:carddemo}
+    driver-class-name: org.postgresql.Driver
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false  # Jobs are triggered by scheduler or REST, not on startup
+
+# =============================================================================
+# Batch Job Configuration
+# Migrated from COBOL/JCL batch processing parameters
+# =============================================================================
+batch:
+  # --- Input/Output File Paths ---
+  input:
+    daily-transaction-file: data/input/dailytran.dat
+    transaction-file: data/input/transactions.dat
+    import-file: data/input/customer-export.dat
+  output:
+    validated-transaction-file: data/output/validated-trans.dat
+    rejected-transaction-file: data/output/rejected-trans.dat
+    rejected-file: data/output/daily-rejects.dat
+    report-file: data/output/transaction-report.txt
+    export-file: data/output/customer-export.dat
+    statement-text-file: data/output/statements.txt
+    statement-html-file: data/output/statements.html
+
+  # --- Chunk Sizes (tuned for Java batch processing) ---
+  # Original COBOL processes records one-at-a-time; chunk processing
+  # provides significant throughput improvement.
+  chunk-size:
+    transaction-validation: 100
+    transaction-posting: 100
+    interest-calculation: 50
+    transaction-report: 200
+    customer-export: 50
+    customer-import: 100
+    statement-generation: 25
+    auth-purge: 100
+
+  # --- Skip/Retry Policies ---
+  # Replaces COBOL ABEND handling with graceful skip/retry
+  skip-limit:
+    transaction-validation: 50
+    transaction-posting: 25
+    customer-import: 50
+
+  # --- Interest Calculation Parameters ---
+  # Original: PARM='2022071800' in INTCALC.jcl (processing date)
+  interest:
+    days-in-period: 30
+
+  # --- Schedule Configuration ---
+  # Migrated from CA7 (CardDemo.ca7) and Control-M (CardDemo.controlm)
+  # CA7 chain: CLOSEFIL→CBPAUP0J→POSTTRAN→WAITSTEP→OPENFIL (daily at 07:00)
+  # Control-M: DAILY-TransactionBackup (ALL days), WEEKLY-DisclosureGroupsRefresh (SA)
+  schedule:
+    daily-processing: "0 0 2 * * *"        # Daily at 2:00 AM
+    auth-purge: "0 0 3 * * *"              # Daily at 3:00 AM
+    weekly-processing: "0 0 4 * * SAT"     # Weekly Saturday at 4:00 AM
+    transaction-report: "0 0 5 * * *"      # Daily at 5:00 AM
+    statement-generation: "0 0 5 1 * *"    # Monthly 1st at 5:00 AM
+
+# =============================================================================
+# Logging Configuration
+# =============================================================================
+logging:
+  level:
+    com.carddemo.batch: INFO
+    org.springframework.batch: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
