@@ -1,0 +1,38 @@
+spring:
+  datasource:
+    driver-class-name: org.postgresql.Driver
+    # URL, username, password are set dynamically by Testcontainers
+  jpa:
+    hibernate:
+      ddl-auto: none
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+    show-sql: false
+  batch:
+    jdbc:
+      initialize-schema: always
+    job:
+      enabled: false
+  kafka:
+    # Bootstrap servers set dynamically by Testcontainers
+    consumer:
+      auto-offset-reset: earliest
+      group-id: carddemo-test
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+
+carddemo:
+  jwt:
+    secret: carddemo-test-secret-key-that-is-at-least-256-bits-long-for-hs256
+    expiration-ms: 3600000
+  batch:
+    chunk-size: 100
+    daily-posting:
+      input-file: classpath:fixtures/daily_transactions.json
+    interest-calculation:
+      annual-rate-divisor: 365

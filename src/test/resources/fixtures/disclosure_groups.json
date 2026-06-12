@@ -1,0 +1,308 @@
+[
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 2,
+    "interestRate": "25.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 3,
+    "interestRate": "25.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 4,
+    "interestRate": "25.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 2,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 3,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "05",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "06",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "06",
+    "transactionCategoryCode": 2,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "A000000000",
+    "transactionTypeCode": "07",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 2,
+    "interestRate": "25.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 3,
+    "interestRate": "25.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 4,
+    "interestRate": "25.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 2,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 3,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "05",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "06",
+    "transactionCategoryCode": 1,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "06",
+    "transactionCategoryCode": 2,
+    "interestRate": "15.00"
+  },
+  {
+    "accountGroupId": "DEFAULT",
+    "transactionTypeCode": "07",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "01",
+    "transactionCategoryCode": 4,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "02",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "03",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "04",
+    "transactionCategoryCode": 3,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "05",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "06",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "06",
+    "transactionCategoryCode": 2,
+    "interestRate": "0.00"
+  },
+  {
+    "accountGroupId": "ZEROAPR",
+    "transactionTypeCode": "07",
+    "transactionCategoryCode": 1,
+    "interestRate": "0.00"
+  }
+]

@@ -1,0 +1,30 @@
+[
+  {
+    "typeCode": "01",
+    "description": "Purchase"
+  },
+  {
+    "typeCode": "02",
+    "description": "Payment"
+  },
+  {
+    "typeCode": "03",
+    "description": "Credit"
+  },
+  {
+    "typeCode": "04",
+    "description": "Authorization"
+  },
+  {
+    "typeCode": "05",
+    "description": "Refund"
+  },
+  {
+    "typeCode": "06",
+    "description": "Reversal"
+  },
+  {
+    "typeCode": "07",
+    "description": "Adjustment"
+  }
+]

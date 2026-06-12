@@ -1,0 +1,92 @@
+[
+  {
+    "typeCode": "01",
+    "categoryCode": 1,
+    "description": "Regular Sales Draft"
+  },
+  {
+    "typeCode": "01",
+    "categoryCode": 2,
+    "description": "Regular Cash Advance"
+  },
+  {
+    "typeCode": "01",
+    "categoryCode": 3,
+    "description": "Convenience Check Debit"
+  },
+  {
+    "typeCode": "01",
+    "categoryCode": 4,
+    "description": "ATM Cash Advance"
+  },
+  {
+    "typeCode": "01",
+    "categoryCode": 5,
+    "description": "Interest Amount"
+  },
+  {
+    "typeCode": "02",
+    "categoryCode": 1,
+    "description": "Cash payment"
+  },
+  {
+    "typeCode": "02",
+    "categoryCode": 2,
+    "description": "Electronic payment"
+  },
+  {
+    "typeCode": "02",
+    "categoryCode": 3,
+    "description": "Check payment"
+  },
+  {
+    "typeCode": "03",
+    "categoryCode": 1,
+    "description": "Credit to Account"
+  },
+  {
+    "typeCode": "03",
+    "categoryCode": 2,
+    "description": "Credit to Purchase balance"
+  },
+  {
+    "typeCode": "03",
+    "categoryCode": 3,
+    "description": "Credit to Cash balance"
+  },
+  {
+    "typeCode": "04",
+    "categoryCode": 1,
+    "description": "Zero dollar authorization"
+  },
+  {
+    "typeCode": "04",
+    "categoryCode": 2,
+    "description": "Online purchase authorization"
+  },
+  {
+    "typeCode": "04",
+    "categoryCode": 3,
+    "description": "Travel booking authorization"
+  },
+  {
+    "typeCode": "05",
+    "categoryCode": 1,
+    "description": "Refund credit"
+  },
+  {
+    "typeCode": "06",
+    "categoryCode": 1,
+    "description": "Fraud reversal"
+  },
+  {
+    "typeCode": "06",
+    "categoryCode": 2,
+    "description": "Non-fraud reversal"
+  },
+  {
+    "typeCode": "07",
+    "categoryCode": 1,
+    "description": "Sales draft credit adjustment"
+  }
+]
