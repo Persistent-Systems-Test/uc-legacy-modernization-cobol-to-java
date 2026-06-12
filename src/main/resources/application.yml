@@ -1,0 +1,9 @@
+spring:
+  application:
+    name: carddemo
+  jpa:
+    hibernate:
+      ddl-auto: none
+  batch:
+    job:
+      enabled: false

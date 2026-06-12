@@ -1,0 +1,302 @@
+[
+  {
+    "accountId": 1,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 2,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 3,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 4,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 5,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 6,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 7,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 8,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 9,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 10,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 11,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 12,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 13,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 14,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 15,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 16,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 17,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 18,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 19,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 20,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 21,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 22,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 23,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 24,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 25,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 26,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 27,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 28,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 29,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 30,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 31,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 32,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 33,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 34,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 35,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 36,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 37,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 38,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 39,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 40,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 41,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 42,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 43,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 44,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 45,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 46,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 47,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 48,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 49,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  },
+  {
+    "accountId": 50,
+    "transactionTypeCode": "01",
+    "categoryCode": 1,
+    "balance": "0.00"
+  }
+]
