@@ -1,0 +1,54 @@
+{
+  "type": "record",
+  "name": "SystemDateEvent",
+  "namespace": "com.carddemo.kafka.schema",
+  "doc": "System date/time inquiry event. Replaces MQ-based CDRD transaction handled by CODATE01.cbl. Legacy flow: MQ GET request -> CICS ASKTIME/FORMATTIME -> MQ PUT reply.",
+  "fields": [
+    {
+      "name": "messageType",
+      "type": {
+        "type": "enum",
+        "name": "SystemDateMessageType",
+        "symbols": ["REQUEST", "RESPONSE"]
+      },
+      "doc": "Discriminator: REQUEST or RESPONSE."
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation ID for request-reply matching. Replaces MQ SAVE-CORELID."
+    },
+    {
+      "name": "functionCode",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Function code from request. Maps from WS-FUNC PIC X(04) in CODATE01."
+    },
+    {
+      "name": "systemDate",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "System date (MM/DD/YYYY format, response only). Maps from WS-MMDDYYYY in CODATE01."
+    },
+    {
+      "name": "systemTime",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "System time (HH:MM:SS format, response only). Maps from WS-TIME in CODATE01."
+    },
+    {
+      "name": "responseCode",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Response code (response only). 00=SUCCESS."
+    },
+    {
+      "name": "timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Event timestamp in epoch milliseconds."
+    }
+  ]
+}

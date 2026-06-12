@@ -1,0 +1,157 @@
+{
+  "type": "record",
+  "name": "FraudEvent",
+  "namespace": "com.carddemo.kafka.schema",
+  "doc": "Fraud detection event. Maps from DB2 CARDDEMO.AUTHFRDS table (27 columns) and COPAUS2C INSERT logic. Replaces synchronous DB2 inserts with async Kafka events.",
+  "fields": [
+    {
+      "name": "cardNumber",
+      "type": "string",
+      "doc": "Card number (PK part 1). Maps from AUTHFRDS.CARD_NUM CHAR(16)."
+    },
+    {
+      "name": "authTimestamp",
+      "type": "string",
+      "doc": "Authorization timestamp (ISO-8601). Maps from AUTHFRDS.AUTH_TS TIMESTAMP."
+    },
+    {
+      "name": "authType",
+      "type": "string",
+      "doc": "Authorization type. Maps from AUTHFRDS.AUTH_TYPE CHAR(4)."
+    },
+    {
+      "name": "cardExpiryDate",
+      "type": "string",
+      "doc": "Card expiry date. Maps from AUTHFRDS.CARD_EXPIRY_DATE CHAR(4)."
+    },
+    {
+      "name": "messageType",
+      "type": "string",
+      "doc": "Message type. Maps from AUTHFRDS.MESSAGE_TYPE CHAR(6)."
+    },
+    {
+      "name": "messageSource",
+      "type": "string",
+      "doc": "Message source. Maps from AUTHFRDS.MESSAGE_SOURCE CHAR(6)."
+    },
+    {
+      "name": "authIdCode",
+      "type": "string",
+      "doc": "Auth ID code. Maps from AUTHFRDS.AUTH_ID_CODE CHAR(6)."
+    },
+    {
+      "name": "authResponseCode",
+      "type": "string",
+      "doc": "Auth response code. Maps from AUTHFRDS.AUTH_RESP_CODE CHAR(2)."
+    },
+    {
+      "name": "authResponseReason",
+      "type": "string",
+      "doc": "Auth response reason. Maps from AUTHFRDS.AUTH_RESP_REASON CHAR(4)."
+    },
+    {
+      "name": "processingCode",
+      "type": "int",
+      "doc": "Processing code. Maps from AUTHFRDS.PROCESSING_CODE CHAR(6)."
+    },
+    {
+      "name": "transactionAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Transaction amount. Maps from AUTHFRDS.TRANSACTION_AMT DECIMAL(12,2)."
+    },
+    {
+      "name": "approvedAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Approved amount. Maps from AUTHFRDS.APPROVED_AMT DECIMAL(12,2)."
+    },
+    {
+      "name": "merchantCategoryCode",
+      "type": "string",
+      "doc": "MCC. Maps from AUTHFRDS.MERCHANT_CATAGORY_CODE CHAR(4)."
+    },
+    {
+      "name": "acquirerCountryCode",
+      "type": "string",
+      "doc": "Acquirer country. Maps from AUTHFRDS.ACQR_COUNTRY_CODE CHAR(3)."
+    },
+    {
+      "name": "posEntryMode",
+      "type": "int",
+      "doc": "POS entry mode. Maps from AUTHFRDS.POS_ENTRY_MODE SMALLINT."
+    },
+    {
+      "name": "merchantId",
+      "type": "string",
+      "doc": "Merchant ID. Maps from AUTHFRDS.MERCHANT_ID CHAR(15)."
+    },
+    {
+      "name": "merchantName",
+      "type": "string",
+      "doc": "Merchant name. Maps from AUTHFRDS.MERCHANT_NAME VARCHAR(22)."
+    },
+    {
+      "name": "merchantCity",
+      "type": "string",
+      "doc": "Merchant city. Maps from AUTHFRDS.MERCHANT_CITY CHAR(13)."
+    },
+    {
+      "name": "merchantState",
+      "type": "string",
+      "doc": "Merchant state. Maps from AUTHFRDS.MERCHANT_STATE CHAR(02)."
+    },
+    {
+      "name": "merchantZip",
+      "type": "string",
+      "doc": "Merchant ZIP. Maps from AUTHFRDS.MERCHANT_ZIP CHAR(09)."
+    },
+    {
+      "name": "transactionId",
+      "type": "string",
+      "doc": "Transaction ID. Maps from AUTHFRDS.TRANSACTION_ID CHAR(15)."
+    },
+    {
+      "name": "matchStatus",
+      "type": "string",
+      "doc": "Match status (P=Pending, D=Declined, E=Expired, M=Matched). Maps from AUTHFRDS.MATCH_STATUS CHAR(1)."
+    },
+    {
+      "name": "authFraud",
+      "type": "string",
+      "doc": "Fraud flag (F=Fraud confirmed, R=Fraud removed). Maps from AUTHFRDS.AUTH_FRAUD CHAR(1)."
+    },
+    {
+      "name": "fraudReportDate",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Fraud report date (ISO-8601). Maps from AUTHFRDS.FRAUD_RPT_DATE DATE."
+    },
+    {
+      "name": "accountId",
+      "type": "long",
+      "doc": "Account ID. Maps from AUTHFRDS.ACCT_ID DECIMAL(11)."
+    },
+    {
+      "name": "customerId",
+      "type": "long",
+      "doc": "Customer ID. Maps from AUTHFRDS.CUST_ID DECIMAL(9)."
+    },
+    {
+      "name": "eventTimestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Event emission timestamp in epoch milliseconds."
+    }
+  ]
+}
