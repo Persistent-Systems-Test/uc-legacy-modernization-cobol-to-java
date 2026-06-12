@@ -1,0 +1,91 @@
+openapi: 3.0.3
+info:
+  title: CardDemo Report API
+  description: |
+    Report generation service replacing CORPT00C (649 lines).
+    The original program submits a batch JCL job via WRITEQ TD to the
+    JOBS extra-partition TDQ. The modernized version accepts report
+    parameters and queues an async report generation job.
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+
+paths:
+  /reports/generate:
+    post:
+      operationId: generateReport
+      summary: Submit a transaction report generation request
+      description: |
+        Replaces CORPT00C. Original flow:
+        1. User selects monthly/yearly report and enters date range
+        2. Program validates dates via CSUTLDTC
+        3. Constructs JCL job card (//TRNRPT00 JOB ...)
+        4. WRITEQ TD to JOBS queue — submits batch job via internal reader
+        
+        Modernized: accepts report parameters, validates dates,
+        queues async report job, returns job tracking ID.
+      tags: [Reports]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReportRequest'
+      responses:
+        '202':
+          description: Report generation accepted
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReportResponse'
+        '400':
+          description: Invalid parameters (bad dates, missing fields)
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    ReportRequest:
+      type: object
+      required: [reportName, startDate, endDate]
+      properties:
+        reportName:
+          type: string
+          maxLength: 10
+          description: "Report name (maps to WS-REPORT-NAME PIC X(10))"
+        startDate:
+          type: string
+          format: date
+          description: "Start date YYYY-MM-DD (validated per CSUTLDTC)"
+        endDate:
+          type: string
+          format: date
+          description: "End date YYYY-MM-DD (validated per CSUTLDTC)"
+
+    ReportResponse:
+      type: object
+      properties:
+        jobId:
+          type: string
+          description: Tracking ID for the report generation job
+        reportName:
+          type: string
+        startDate:
+          type: string
+          format: date
+        endDate:
+          type: string
+          format: date
+        status:
+          type: string
+          enum: [ACCEPTED, PROCESSING, COMPLETED, FAILED]
+        submittedAt:
+          type: string
+          format: date-time

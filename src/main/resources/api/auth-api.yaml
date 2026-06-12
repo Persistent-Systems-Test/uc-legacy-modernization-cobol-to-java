@@ -1,0 +1,121 @@
+openapi: 3.0.3
+info:
+  title: CardDemo Auth API
+  description: |
+    Authentication service replacing COSGN00C CICS sign-on program.
+    Validates credentials against the user security store (formerly USRSEC VSAM)
+    and issues JWT tokens. Replaces CICS pseudo-conversational sign-on with
+    stateless token-based authentication.
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+
+paths:
+  /auth/login:
+    post:
+      operationId: login
+      summary: Authenticate user and obtain JWT token
+      description: |
+        Replaces COSGN00C.READ-USER-SEC-FILE paragraph.
+        Reads user from USRSEC (now users table), validates password,
+        determines user type (A=admin, U=regular) and returns JWT
+        with appropriate role. On success the original COBOL XCTLs
+        to COMEN01C (user) or COADM01C (admin) — the JWT role
+        enables the client to route to the correct menu.
+      tags: [Authentication]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Successful authentication
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/LoginResponse'
+        '401':
+          description: Invalid credentials (wrong password or user not found)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /auth/logout:
+    post:
+      operationId: logout
+      summary: Invalidate current session
+      description: |
+        Replaces PF3 key handling in COSGN00C which displays
+        "Thank you for using CardDemo" and issues CICS RETURN.
+        With JWT this is client-side token discard; server acknowledges.
+      tags: [Authentication]
+      security:
+        - bearerAuth: []
+      responses:
+        '200':
+          description: Logout acknowledged
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MessageResponse'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    LoginRequest:
+      type: object
+      required: [userId, password]
+      properties:
+        userId:
+          type: string
+          maxLength: 8
+          description: "User ID (maps to SEC-USR-ID PIC X(08))"
+        password:
+          type: string
+          maxLength: 8
+          description: "Password (maps to SEC-USR-PWD PIC X(08))"
+
+    LoginResponse:
+      type: object
+      properties:
+        token:
+          type: string
+          description: JWT bearer token
+        userId:
+          type: string
+        userType:
+          type: string
+          enum: [ADMIN, USER]
+          description: "User role — A→ADMIN, U→USER (maps to SEC-USR-TYPE)"
+        firstName:
+          type: string
+        lastName:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
+
+    MessageResponse:
+      type: object
+      properties:
+        message:
+          type: string

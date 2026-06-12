@@ -1,0 +1,247 @@
+openapi: 3.0.3
+info:
+  title: CardDemo Transaction API
+  description: |
+    Transaction management service replacing COTRN00C (list),
+    COTRN01C (view), and COTRN02C (add). Operates on TRANSACT VSAM
+    file (now transactions table). Supports paginated browsing and
+    new transaction creation with date validation via CSUTLDTC.
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+
+paths:
+  /transactions:
+    get:
+      operationId: listTransactions
+      summary: List transactions with pagination
+      description: |
+        Replaces COTRN00C (699 lines). Uses STARTBR/READNEXT/READPREV
+        on TRANSACT VSAM for forward/backward pagination. Displays up to
+        10 transactions per page with transaction ID, type, category,
+        amount, and date. Supports PF7 (prev page) / PF8 (next page).
+      tags: [Transactions]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: transactionId
+          in: query
+          schema:
+            type: string
+          description: Start from this transaction ID (cursor-based pagination)
+        - name: cardNumber
+          in: query
+          schema:
+            type: string
+            pattern: '^\d{16}$'
+          description: Filter by card number
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Paginated transaction list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionPageResponse'
+
+    post:
+      operationId: addTransaction
+      summary: Add a new transaction
+      description: |
+        Replaces COTRN02C (783 lines). Validates card number via CCXREF,
+        validates date via CSUTLDTC subroutine, generates transaction ID
+        (TRAN-ID = existing max + 1), WRITEs TRANSACT record, then
+        READ/REWRITEs ACCTDAT to update current balance
+        (ACCT-CURR-BAL = ACCT-CURR-BAL - TRAN-AMT).
+      tags: [Transactions]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TransactionCreateRequest'
+      responses:
+        '201':
+          description: Transaction created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetailResponse'
+        '400':
+          description: Validation error (invalid card, date, amount)
+
+  /transactions/{id}:
+    get:
+      operationId: getTransaction
+      summary: View transaction details
+      description: |
+        Replaces COTRN01C (330 lines). READ TRANSACT by transaction ID.
+        Returns all fields: type code, category, source, description,
+        amount, merchant info, card number, timestamps.
+      tags: [Transactions]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: "Transaction ID (maps to TRAN-ID PIC X(16))"
+      responses:
+        '200':
+          description: Transaction details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/TransactionDetailResponse'
+        '404':
+          description: Transaction not found
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    TransactionPageResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/TransactionSummary'
+        page:
+          type: integer
+        size:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        hasNext:
+          type: boolean
+
+    TransactionSummary:
+      type: object
+      properties:
+        transactionId:
+          type: string
+        typeCode:
+          type: string
+        categoryCode:
+          type: integer
+        source:
+          type: string
+        amount:
+          type: number
+          format: double
+        cardNumber:
+          type: string
+        originTimestamp:
+          type: string
+          format: date-time
+
+    TransactionDetailResponse:
+      type: object
+      properties:
+        transactionId:
+          type: string
+          description: "TRAN-ID PIC X(16)"
+        typeCode:
+          type: string
+          description: "TRAN-TYPE-CD PIC X(02)"
+        categoryCode:
+          type: integer
+          description: "TRAN-CAT-CD PIC 9(04)"
+        source:
+          type: string
+          description: "TRAN-SOURCE PIC X(10)"
+        description:
+          type: string
+          description: "TRAN-DESC PIC X(100)"
+        amount:
+          type: number
+          format: double
+          description: "TRAN-AMT PIC S9(09)V99"
+        merchantId:
+          type: string
+          description: "TRAN-MERCHANT-ID PIC 9(09)"
+        merchantName:
+          type: string
+          description: "TRAN-MERCHANT-NAME PIC X(50)"
+        merchantCity:
+          type: string
+          description: "TRAN-MERCHANT-CITY PIC X(50)"
+        merchantZip:
+          type: string
+          description: "TRAN-MERCHANT-ZIP PIC X(10)"
+        cardNumber:
+          type: string
+          description: "TRAN-CARD-NUM PIC X(16)"
+        originTimestamp:
+          type: string
+          format: date-time
+          description: "TRAN-ORIG-TS PIC X(26)"
+        processTimestamp:
+          type: string
+          format: date-time
+          description: "TRAN-PROC-TS PIC X(26)"
+
+    TransactionCreateRequest:
+      type: object
+      required: [typeCode, categoryCode, cardNumber, amount]
+      properties:
+        typeCode:
+          type: string
+          maxLength: 2
+        categoryCode:
+          type: integer
+          minimum: 0
+          maximum: 9999
+        source:
+          type: string
+          maxLength: 10
+        description:
+          type: string
+          maxLength: 100
+        amount:
+          type: number
+          format: double
+          description: "Must be > 0"
+        merchantId:
+          type: string
+        merchantName:
+          type: string
+          maxLength: 50
+        merchantCity:
+          type: string
+          maxLength: 50
+        merchantZip:
+          type: string
+          maxLength: 10
+        cardNumber:
+          type: string
+          pattern: '^\d{16}$'
+        transactionDate:
+          type: string
+          format: date
+          description: "Validated via CSUTLDTC date utility logic"

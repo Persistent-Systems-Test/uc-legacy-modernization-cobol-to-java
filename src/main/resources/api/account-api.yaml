@@ -1,0 +1,236 @@
+openapi: 3.0.3
+info:
+  title: CardDemo Account API
+  description: |
+    Account management service replacing COACTVWC (view) and COACTUPC (update).
+    Reads/writes account data formerly stored in ACCTDAT VSAM, with cross-reference
+    lookups to CCXREF, CUSTDAT, and CARDDAT.
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+
+paths:
+  /accounts/{id}:
+    get:
+      operationId: getAccount
+      summary: View account details
+      description: |
+        Replaces COACTVWC (941 lines). READs ACCTDAT by account ID,
+        then READs CCXREF to find associated card and customer,
+        READs CUSTDAT for customer name, READs CARDDAT for card info.
+        Returns consolidated account view.
+      tags: [Accounts]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^\d{11}$'
+          description: "Account ID (maps to ACCT-ID PIC 9(11))"
+      responses:
+        '200':
+          description: Account details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountDetailResponse'
+        '404':
+          description: Account not found
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+    put:
+      operationId: updateAccount
+      summary: Update account details
+      description: |
+        Replaces COACTUPC (4236 lines). Performs complex field validation
+        matching the COBOL EVALUATE/INSPECT logic, then REWRITEs ACCTDAT.
+        Validates: active status (Y/N), credit limits (numeric, >= 0),
+        open/expiration dates (valid date format).
+      tags: [Accounts]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^\d{11}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AccountUpdateRequest'
+      responses:
+        '200':
+          description: Updated account
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AccountDetailResponse'
+        '400':
+          description: Validation error
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '404':
+          description: Account not found
+
+  /accounts/{id}/cards:
+    get:
+      operationId: getAccountCards
+      summary: List cards for an account
+      description: |
+        Returns all cards linked to the given account via CCXREF
+        cross-reference (formerly XREF-ACCT-ID lookup).
+      tags: [Accounts]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^\d{11}$'
+      responses:
+        '200':
+          description: List of cards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/CardSummary'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    AccountDetailResponse:
+      type: object
+      properties:
+        accountId:
+          type: string
+          description: "PIC 9(11)"
+        activeStatus:
+          type: string
+          maxLength: 1
+          description: "ACCT-ACTIVE-STATUS PIC X(01)"
+        currentBalance:
+          type: number
+          format: double
+          description: "ACCT-CURR-BAL PIC S9(10)V99"
+        creditLimit:
+          type: number
+          format: double
+          description: "ACCT-CREDIT-LIMIT PIC S9(10)V99"
+        cashCreditLimit:
+          type: number
+          format: double
+          description: "ACCT-CASH-CREDIT-LIMIT PIC S9(10)V99"
+        openDate:
+          type: string
+          format: date
+          description: "ACCT-OPEN-DATE PIC X(10)"
+        expirationDate:
+          type: string
+          format: date
+          description: "ACCT-EXPIRAION-DATE PIC X(10)"
+        reissueDate:
+          type: string
+          format: date
+        currentCycleCredit:
+          type: number
+          format: double
+        currentCycleDebit:
+          type: number
+          format: double
+        addressZip:
+          type: string
+        groupId:
+          type: string
+        customer:
+          $ref: '#/components/schemas/CustomerSummary'
+        cards:
+          type: array
+          items:
+            $ref: '#/components/schemas/CardSummary'
+
+    AccountUpdateRequest:
+      type: object
+      properties:
+        activeStatus:
+          type: string
+          maxLength: 1
+          pattern: '^[YN]$'
+        creditLimit:
+          type: number
+          format: double
+          minimum: 0
+        cashCreditLimit:
+          type: number
+          format: double
+          minimum: 0
+        expirationDate:
+          type: string
+          format: date
+        reissueDate:
+          type: string
+          format: date
+        groupId:
+          type: string
+          maxLength: 10
+
+    CustomerSummary:
+      type: object
+      properties:
+        customerId:
+          type: string
+        firstName:
+          type: string
+        middleName:
+          type: string
+        lastName:
+          type: string
+
+    CardSummary:
+      type: object
+      properties:
+        cardNumber:
+          type: string
+        accountId:
+          type: string
+        embossedName:
+          type: string
+        expirationDate:
+          type: string
+          format: date
+        activeStatus:
+          type: string
+
+    ErrorResponse:
+      type: object
+      properties:
+        timestamp:
+          type: string
+          format: date-time
+        status:
+          type: integer
+        error:
+          type: string
+        message:
+          type: string
