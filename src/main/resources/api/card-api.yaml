@@ -1,0 +1,215 @@
+openapi: 3.0.3
+info:
+  title: CardDemo Card API
+  description: |
+    Card management service replacing COCRDLIC (list), COCRDSLC (search),
+    and COCRDUPC (update). Supports paginated browsing with filters
+    (formerly STARTBR/READNEXT/ENDBR on CARDDAT/CARDAIX VSAM files).
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+
+paths:
+  /cards:
+    get:
+      operationId: listCards
+      summary: List/search cards with pagination and filters
+      description: |
+        Replaces COCRDLIC (1459 lines) and COCRDSLC (887 lines).
+        COCRDLIC uses STARTBR/READNEXT/ENDBR on CARDDAT and CARDAIX
+        for forward/backward pagination. COCRDSLC adds filter criteria
+        (account ID, card number). Both are unified into this endpoint
+        with query parameter filters and cursor-based pagination.
+      tags: [Cards]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: accountId
+          in: query
+          schema:
+            type: string
+            pattern: '^\d{11}$'
+          description: Filter by account ID
+        - name: cardNumber
+          in: query
+          schema:
+            type: string
+          description: Filter by card number prefix
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+            maximum: 100
+      responses:
+        '200':
+          description: Paginated card list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardPageResponse'
+
+  /cards/{cardNum}:
+    get:
+      operationId: getCard
+      summary: View card details
+      description: |
+        READ CARDDAT by card number, plus READ CUSTDAT for
+        cardholder info via CCXREF cross-reference.
+      tags: [Cards]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cardNum
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^\d{16}$'
+          description: "Card number (maps to CARD-NUM PIC X(16))"
+      responses:
+        '200':
+          description: Card details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardDetailResponse'
+        '404':
+          description: Card not found
+
+    put:
+      operationId: updateCard
+      summary: Update card details
+      description: |
+        Replaces COCRDUPC (1560 lines). READ/REWRITE CARDDAT,
+        READ CUSTDAT for display. Validates embossed name, expiration
+        date, and active status fields.
+      tags: [Cards]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: cardNum
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: '^\d{16}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CardUpdateRequest'
+      responses:
+        '200':
+          description: Updated card
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CardDetailResponse'
+        '400':
+          description: Validation error
+        '404':
+          description: Card not found
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    CardPageResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/CardSummary'
+        page:
+          type: integer
+        size:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        hasNext:
+          type: boolean
+          description: "Maps to NEXT-PAGE-FLG (Y/N) in COBOL commarea"
+
+    CardSummary:
+      type: object
+      properties:
+        cardNumber:
+          type: string
+        accountId:
+          type: string
+        embossedName:
+          type: string
+        expirationDate:
+          type: string
+          format: date
+        activeStatus:
+          type: string
+
+    CardDetailResponse:
+      type: object
+      properties:
+        cardNumber:
+          type: string
+          description: "CARD-NUM PIC X(16)"
+        accountId:
+          type: string
+          description: "CARD-ACCT-ID PIC 9(11)"
+        cvvCode:
+          type: integer
+          description: "CARD-CVV-CD PIC 9(03)"
+        embossedName:
+          type: string
+          description: "CARD-EMBOSSED-NAME PIC X(50)"
+        expirationDate:
+          type: string
+          format: date
+          description: "CARD-EXPIRAION-DATE PIC X(10)"
+        activeStatus:
+          type: string
+          description: "CARD-ACTIVE-STATUS PIC X(01)"
+        customer:
+          $ref: '#/components/schemas/CustomerInfo'
+
+    CustomerInfo:
+      type: object
+      properties:
+        customerId:
+          type: string
+        firstName:
+          type: string
+        middleName:
+          type: string
+        lastName:
+          type: string
+
+    CardUpdateRequest:
+      type: object
+      properties:
+        embossedName:
+          type: string
+          maxLength: 50
+        expirationDate:
+          type: string
+          format: date
+        activeStatus:
+          type: string
+          maxLength: 1
+          pattern: '^[YN]$'

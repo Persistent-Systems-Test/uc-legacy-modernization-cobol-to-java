@@ -1,0 +1,239 @@
+openapi: 3.0.3
+info:
+  title: CardDemo Admin API
+  description: |
+    Admin user management service replacing COUSR00C (list), COUSR01C (add),
+    COUSR02C (update), and COUSR03C (delete). CRUD operations on the USRSEC
+    VSAM file (now users table). Accessible only to admin users
+    (SEC-USR-TYPE = 'A'), matching COADM01C menu access control.
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+
+paths:
+  /admin/users:
+    get:
+      operationId: listUsers
+      summary: List all users with pagination
+      description: |
+        Replaces COUSR00C (695 lines). STARTBR/READNEXT/ENDBR on USRSEC.
+        Displays up to 10 users per page with user ID, name, and type.
+        Supports PF7/PF8 for pagination. Admin-only access.
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: query
+          schema:
+            type: string
+          description: Filter/start from this user ID
+        - name: page
+          in: query
+          schema:
+            type: integer
+            default: 0
+        - name: size
+          in: query
+          schema:
+            type: integer
+            default: 10
+      responses:
+        '200':
+          description: Paginated user list
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserPageResponse'
+        '403':
+          description: Admin access required
+
+    post:
+      operationId: addUser
+      summary: Add a new user
+      description: |
+        Replaces COUSR01C (299 lines). Validates all fields non-empty,
+        checks user doesn't already exist (READ USRSEC for duplicate),
+        then WRITE USRSEC. Fields: first name, last name, user ID,
+        password, user type (A/U).
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserCreateRequest'
+      responses:
+        '201':
+          description: User created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '400':
+          description: Validation error
+        '409':
+          description: User already exists
+
+  /admin/users/{userId}:
+    get:
+      operationId: getUser
+      summary: Get user details
+      description: READ USRSEC by user ID.
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            maxLength: 8
+      responses:
+        '200':
+          description: User details
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404':
+          description: User not found
+
+    put:
+      operationId: updateUser
+      summary: Update an existing user
+      description: |
+        Replaces COUSR02C (414 lines). READ USRSEC for update,
+        validate changed fields, REWRITE USRSEC.
+        Tracks modification via USR-MODIFIED flag.
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            maxLength: 8
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UserUpdateRequest'
+      responses:
+        '200':
+          description: User updated
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UserResponse'
+        '404':
+          description: User not found
+
+    delete:
+      operationId: deleteUser
+      summary: Delete a user
+      description: |
+        Replaces COUSR03C (359 lines). READ USRSEC, confirm deletion
+        (original has confirmation step), then DELETE USRSEC.
+      tags: [Admin]
+      security:
+        - bearerAuth: []
+      parameters:
+        - name: userId
+          in: path
+          required: true
+          schema:
+            type: string
+            maxLength: 8
+      responses:
+        '204':
+          description: User deleted
+        '404':
+          description: User not found
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    UserPageResponse:
+      type: object
+      properties:
+        content:
+          type: array
+          items:
+            $ref: '#/components/schemas/UserResponse'
+        page:
+          type: integer
+        size:
+          type: integer
+        totalElements:
+          type: integer
+          format: int64
+        totalPages:
+          type: integer
+        hasNext:
+          type: boolean
+
+    UserResponse:
+      type: object
+      properties:
+        userId:
+          type: string
+          description: "SEC-USR-ID PIC X(08)"
+        firstName:
+          type: string
+          description: "SEC-USR-FNAME PIC X(20)"
+        lastName:
+          type: string
+          description: "SEC-USR-LNAME PIC X(20)"
+        userType:
+          type: string
+          enum: [ADMIN, USER]
+          description: "SEC-USR-TYPE PIC X(01) — A=ADMIN, U=USER"
+
+    UserCreateRequest:
+      type: object
+      required: [userId, firstName, lastName, password, userType]
+      properties:
+        userId:
+          type: string
+          maxLength: 8
+        firstName:
+          type: string
+          maxLength: 20
+        lastName:
+          type: string
+          maxLength: 20
+        password:
+          type: string
+          maxLength: 8
+        userType:
+          type: string
+          enum: [ADMIN, USER]
+
+    UserUpdateRequest:
+      type: object
+      properties:
+        firstName:
+          type: string
+          maxLength: 20
+        lastName:
+          type: string
+          maxLength: 20
+        password:
+          type: string
+          maxLength: 8
+        userType:
+          type: string
+          enum: [ADMIN, USER]

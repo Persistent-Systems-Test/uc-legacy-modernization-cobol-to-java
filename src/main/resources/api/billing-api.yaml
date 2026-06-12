@@ -1,0 +1,89 @@
+openapi: 3.0.3
+info:
+  title: CardDemo Billing API
+  description: |
+    Bill payment service replacing COBIL00C (572 lines).
+    Processes bill payments by creating a transaction record (WRITE TRANSACT)
+    and updating the account balance (READ/REWRITE ACCTDAT).
+    The COBOL program pays the full account balance and creates a payment
+    transaction record with the current timestamp.
+  version: 1.0.0
+
+servers:
+  - url: /api/v1
+
+paths:
+  /billing/pay:
+    post:
+      operationId: payBill
+      summary: Pay account balance
+      description: |
+        Replaces COBIL00C. Workflow:
+        1. READ ACCTDAT via account cross-reference (CXACAIX) to get current balance
+        2. Create payment transaction: WRITE TRANSACT with TRAN-AMT = current balance
+        3. Update account: REWRITE ACCTDAT with ACCT-CURR-BAL = 0
+        4. Original COBOL has a confirmation step (CONF-PAY-FLG Y/N) —
+           the confirmed flag is passed in the request body.
+      tags: [Billing]
+      security:
+        - bearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BillPaymentRequest'
+      responses:
+        '200':
+          description: Payment processed
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BillPaymentResponse'
+        '400':
+          description: Validation error
+        '404':
+          description: Account not found
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
+  schemas:
+    BillPaymentRequest:
+      type: object
+      required: [accountId, confirmed]
+      properties:
+        accountId:
+          type: string
+          pattern: '^\d{11}$'
+          description: "Account to pay (maps to ACCT-ID)"
+        confirmed:
+          type: boolean
+          description: "Payment confirmation flag (maps to WS-CONF-PAY-FLG)"
+
+    BillPaymentResponse:
+      type: object
+      properties:
+        transactionId:
+          type: string
+          description: Generated payment transaction ID
+        accountId:
+          type: string
+        previousBalance:
+          type: number
+          format: double
+          description: Balance before payment
+        amountPaid:
+          type: number
+          format: double
+        newBalance:
+          type: number
+          format: double
+          description: Should be 0 after full payment
+        paymentTimestamp:
+          type: string
+          format: date-time
