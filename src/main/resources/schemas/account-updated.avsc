@@ -1,0 +1,115 @@
+{
+  "type": "record",
+  "name": "AccountUpdatedEvent",
+  "namespace": "com.carddemo.kafka.schema",
+  "doc": "Account state change event emitted after balance or status updates. Replaces VSAM ACCTDAT REWRITE operations in COACTUPC.cbl and COPAUA0C.cbl. Topic uses log compaction to retain latest state per account.",
+  "fields": [
+    {
+      "name": "accountId",
+      "type": "long",
+      "doc": "Account ID (compaction key). Maps from VSAM ACCTDAT key PIC 9(11)."
+    },
+    {
+      "name": "customerId",
+      "type": "long",
+      "doc": "Customer ID. Maps from VSAM ACCTDAT PIC 9(09)."
+    },
+    {
+      "name": "accountStatus",
+      "type": "string",
+      "doc": "Account status code."
+    },
+    {
+      "name": "creditLimit",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Credit limit. Maps from PA-CREDIT-LIMIT in IMS PAUTSUM0 / VSAM ACCTDAT."
+    },
+    {
+      "name": "cashLimit",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Cash advance limit. Maps from PA-CASH-LIMIT in IMS PAUTSUM0."
+    },
+    {
+      "name": "currentBalance",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Current credit balance. Maps from PA-CREDIT-BALANCE in IMS PAUTSUM0."
+    },
+    {
+      "name": "cashBalance",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Current cash balance. Maps from PA-CASH-BALANCE in IMS PAUTSUM0."
+    },
+    {
+      "name": "approvedAuthCount",
+      "type": "int",
+      "doc": "Count of approved authorizations. Maps from PA-APPROVED-AUTH-CNT."
+    },
+    {
+      "name": "declinedAuthCount",
+      "type": "int",
+      "doc": "Count of declined authorizations. Maps from PA-DECLINED-AUTH-CNT."
+    },
+    {
+      "name": "approvedAuthAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Total approved authorization amount. Maps from PA-APPROVED-AUTH-AMT."
+    },
+    {
+      "name": "declinedAuthAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Total declined authorization amount. Maps from PA-DECLINED-AUTH-AMT."
+    },
+    {
+      "name": "changeType",
+      "type": {
+        "type": "enum",
+        "name": "AccountChangeType",
+        "symbols": [
+          "BALANCE_UPDATE",
+          "STATUS_CHANGE",
+          "LIMIT_CHANGE",
+          "AUTH_COUNTER_UPDATE"
+        ]
+      },
+      "doc": "Type of account change that triggered this event."
+    },
+    {
+      "name": "eventTimestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Event timestamp in epoch milliseconds."
+    }
+  ]
+}

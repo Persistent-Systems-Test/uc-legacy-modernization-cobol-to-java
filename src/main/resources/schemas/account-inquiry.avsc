@@ -1,0 +1,86 @@
+{
+  "type": "record",
+  "name": "AccountInquiry",
+  "namespace": "com.carddemo.kafka.schema",
+  "doc": "Account inquiry request/response event. Replaces MQ-based CDRA transaction handled by COACCT01.cbl. Legacy flow: MQ GET request -> CICS READ ACCTDAT (VSAM) -> MQ PUT reply.",
+  "fields": [
+    {
+      "name": "messageType",
+      "type": {
+        "type": "enum",
+        "name": "AccountInquiryType",
+        "symbols": ["REQUEST", "RESPONSE"]
+      },
+      "doc": "Discriminator: REQUEST or RESPONSE."
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation ID for request-reply matching. Replaces MQ SAVE-CORELID PIC X(24)."
+    },
+    {
+      "name": "functionCode",
+      "type": "string",
+      "doc": "Function code from request. Maps from WS-FUNC PIC X(04) in COACCT01."
+    },
+    {
+      "name": "accountId",
+      "type": "long",
+      "doc": "Account ID (key). Maps from WS-KEY PIC 9(11) in COACCT01."
+    },
+    {
+      "name": "accountStatus",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Account status (response only). From VSAM ACCTDAT record."
+    },
+    {
+      "name": "currentBalance",
+      "type": ["null", {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }],
+      "default": null,
+      "doc": "Current balance (response only). From VSAM ACCTDAT record."
+    },
+    {
+      "name": "creditLimit",
+      "type": ["null", {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      }],
+      "default": null,
+      "doc": "Credit limit (response only). From VSAM ACCTDAT record."
+    },
+    {
+      "name": "accountData",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Full account data payload as JSON (response only). Serialized from VSAM ACCTDAT fields."
+    },
+    {
+      "name": "responseCode",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Response code (response only). 00=SUCCESS, 16=NOT_FOUND."
+    },
+    {
+      "name": "errorMessage",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Error message if request failed (response only)."
+    },
+    {
+      "name": "timestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Event timestamp in epoch milliseconds."
+    }
+  ]
+}

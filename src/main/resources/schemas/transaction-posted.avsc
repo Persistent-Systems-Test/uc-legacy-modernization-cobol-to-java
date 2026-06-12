@@ -1,0 +1,80 @@
+{
+  "type": "record",
+  "name": "TransactionPostedEvent",
+  "namespace": "com.carddemo.kafka.schema",
+  "doc": "Event emitted when a transaction is posted to an account. Derived from COBOL batch programs (CBTRN01C/CBTRN02C/CBTRN03C) and online transaction processing (COTRN00C/COTRN01C/COTRN02C). Enables real-time downstream processing previously handled by batch cycles.",
+  "fields": [
+    {
+      "name": "transactionId",
+      "type": "string",
+      "doc": "Unique transaction identifier."
+    },
+    {
+      "name": "accountId",
+      "type": "long",
+      "doc": "Account ID. Maps from VSAM ACCTDAT key PIC 9(11)."
+    },
+    {
+      "name": "cardNumber",
+      "type": "string",
+      "doc": "Card number. Maps from VSAM CARDDAT PIC X(16)."
+    },
+    {
+      "name": "transactionTypeCode",
+      "type": "string",
+      "doc": "Transaction type code. Maps from DB2 TRANSACTION_TYPE.TR_TYPE CHAR(2)."
+    },
+    {
+      "name": "transactionTypeDescription",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Transaction type description. Maps from DB2 TRANSACTION_TYPE.TR_DESCRIPTION VARCHAR(50)."
+    },
+    {
+      "name": "transactionCategoryCode",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Transaction category code. Maps from DB2 TRANSACTION_TYPE_CATEGORY.TRC_TYPE_CATEGORY CHAR(4)."
+    },
+    {
+      "name": "transactionAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Transaction amount."
+    },
+    {
+      "name": "merchantId",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Merchant ID."
+    },
+    {
+      "name": "merchantName",
+      "type": ["null", "string"],
+      "default": null,
+      "doc": "Merchant name."
+    },
+    {
+      "name": "transactionDate",
+      "type": "string",
+      "doc": "Transaction date (ISO-8601)."
+    },
+    {
+      "name": "transactionTime",
+      "type": "string",
+      "doc": "Transaction time (HH:MM:SS)."
+    },
+    {
+      "name": "postingTimestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Posting timestamp in epoch milliseconds."
+    }
+  ]
+}

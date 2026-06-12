@@ -1,0 +1,56 @@
+{
+  "type": "record",
+  "name": "AuthorizationReply",
+  "namespace": "com.carddemo.kafka.schema",
+  "doc": "Authorization decision response. Maps from COBOL copybook CCPAURLY (PENDING-AUTH-RESPONSE) used by COPAUA0C via MQ reply queue.",
+  "fields": [
+    {
+      "name": "cardNumber",
+      "type": "string",
+      "doc": "Card number. Maps from PA-RL-CARD-NUM PIC X(16)."
+    },
+    {
+      "name": "transactionId",
+      "type": "string",
+      "doc": "Transaction identifier. Maps from PA-RL-TRANSACTION-ID PIC X(15)."
+    },
+    {
+      "name": "authIdCode",
+      "type": "string",
+      "doc": "Authorization ID code. Maps from PA-RL-AUTH-ID-CODE PIC X(06)."
+    },
+    {
+      "name": "authResponseCode",
+      "type": "string",
+      "doc": "Response code (00=approved). Maps from PA-RL-AUTH-RESP-CODE PIC X(02). Codes: 00=APPROVED, 31=INVALID_CARD, 41=INSUFFICIENT_FUND, 42=CARD_NOT_ACTIVE, 43=ACCOUNT_CLOSED, 44=EXCEEDED_DAILY_LIMIT, 51=CARD_FRAUD, 52=MERCHANT_FRAUD, 53=LOST_CARD."
+    },
+    {
+      "name": "authResponseReason",
+      "type": "string",
+      "doc": "Detailed decline reason code. Maps from PA-RL-AUTH-RESP-REASON PIC X(04)."
+    },
+    {
+      "name": "approvedAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Approved transaction amount. Maps from PA-RL-APPROVED-AMT PIC +9(10).99."
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation ID to match with the original request. Replaces MQ MQMD-CORRELID."
+    },
+    {
+      "name": "replyTimestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Response timestamp in epoch milliseconds."
+    }
+  ]
+}

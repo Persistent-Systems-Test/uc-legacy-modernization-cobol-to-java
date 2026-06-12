@@ -1,0 +1,150 @@
+# =============================================================================
+# CardDemo Kafka Topic Configuration
+# Replaces IBM MQ queues, IMS DLI message paths, and DB2 event sinks
+# =============================================================================
+
+spring:
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+
+topics:
+
+  # ---------------------------------------------------------------------------
+  # Authorization Request (replaces MQ request queue used by COPAUA0C)
+  #   Legacy: MQOPEN/MQGET on request queue, triggered via CICS START data
+  #   Source copybook: CCPAURQY (PENDING-AUTH-REQUEST layout)
+  # ---------------------------------------------------------------------------
+  carddemo.auth.request:
+    name: carddemo.auth.request
+    partitions: 12
+    replication-factor: 3
+    retention-ms: 604800000        # 7 days
+    cleanup-policy: delete
+    min-insync-replicas: 2
+    max-message-bytes: 1048576     # 1 MB
+    compression-type: lz4
+    acks: all
+    description: >
+      Authorization requests from card networks/POS terminals.
+      Replaces the MQ request queue consumed by COPAUA0C.
+      Key: cardNumber. Value: AuthorizationRequest (Avro).
+
+  # ---------------------------------------------------------------------------
+  # Authorization Reply (replaces MQ reply queue used by COPAUA0C)
+  #   Legacy: MQOPEN/MQPUT on reply queue with correlation-id matching
+  #   Source copybook: CCPAURLY (PENDING-AUTH-RESPONSE layout)
+  # ---------------------------------------------------------------------------
+  carddemo.auth.reply:
+    name: carddemo.auth.reply
+    partitions: 12
+    replication-factor: 3
+    retention-ms: 259200000        # 3 days
+    cleanup-policy: delete
+    min-insync-replicas: 2
+    max-message-bytes: 1048576
+    compression-type: lz4
+    acks: all
+    description: >
+      Authorization decision responses sent back to requestors.
+      Replaces the MQ reply queue written by COPAUA0C.
+      Key: cardNumber. Value: AuthorizationReply (Avro).
+      Headers include correlationId for request-reply matching.
+
+  # ---------------------------------------------------------------------------
+  # Fraud Detection Events (replaces DB2 INSERT into CARDDEMO.AUTHFRDS)
+  #   Legacy: COPAUS2C EXEC SQL INSERT with 27 columns
+  #   Source DDL: AUTHFRDS.ddl
+  # ---------------------------------------------------------------------------
+  carddemo.auth.fraud:
+    name: carddemo.auth.fraud
+    partitions: 6
+    replication-factor: 3
+    retention-ms: 7776000000       # 90 days
+    cleanup-policy: delete
+    min-insync-replicas: 2
+    max-message-bytes: 1048576
+    compression-type: lz4
+    acks: all
+    description: >
+      Fraud detection events emitted when an authorization is flagged or
+      cleared. Replaces synchronous DB2 inserts into CARDDEMO.AUTHFRDS
+      performed by COPAUS2C. Key: cardNumber. Value: FraudEvent (Avro).
+
+  # ---------------------------------------------------------------------------
+  # Account Inquiry (replaces MQ CDRA transaction in COACCT01)
+  #   Legacy: COACCT01 reads VSAM ACCTDAT via CICS READ, replies via MQ
+  # ---------------------------------------------------------------------------
+  carddemo.account.inquiry:
+    name: carddemo.account.inquiry
+    partitions: 6
+    replication-factor: 3
+    retention-ms: 86400000         # 1 day
+    cleanup-policy: delete
+    min-insync-replicas: 2
+    max-message-bytes: 1048576
+    compression-type: lz4
+    acks: all
+    description: >
+      Account data inquiry request/response events.
+      Replaces MQ-based CDRA transaction handled by COACCT01.
+      Key: accountId. Value: AccountInquiryRequest or AccountInquiryResponse.
+
+  # ---------------------------------------------------------------------------
+  # System Date Inquiry (replaces MQ CDRD transaction in CODATE01)
+  #   Legacy: CODATE01 returns current date/time via MQ reply
+  # ---------------------------------------------------------------------------
+  carddemo.system.date:
+    name: carddemo.system.date
+    partitions: 3
+    replication-factor: 3
+    retention-ms: 86400000         # 1 day
+    cleanup-policy: delete
+    min-insync-replicas: 2
+    max-message-bytes: 1048576
+    compression-type: snappy
+    acks: all
+    description: >
+      System date/time inquiry events.
+      Replaces MQ-based CDRD transaction handled by CODATE01.
+      Key: requestId. Value: SystemDateResponse.
+
+  # ---------------------------------------------------------------------------
+  # Posted Transaction Events (new event-driven pattern)
+  #   Legacy: Batch processing in CBTRN01C/CBTRN02C/CBTRN03C
+  #   Enables real-time transaction streaming from batch-posted transactions
+  # ---------------------------------------------------------------------------
+  carddemo.transaction.posted:
+    name: carddemo.transaction.posted
+    partitions: 12
+    replication-factor: 3
+    retention-ms: 2592000000       # 30 days
+    cleanup-policy: delete
+    min-insync-replicas: 2
+    max-message-bytes: 1048576
+    compression-type: lz4
+    acks: all
+    description: >
+      Events emitted when transactions are posted to accounts.
+      Enables downstream consumers (analytics, notifications, fraud scoring).
+      Key: accountId. Value: TransactionPostedEvent (Avro).
+
+  # ---------------------------------------------------------------------------
+  # Account Updated Events (CDC from account balance changes)
+  #   Legacy: VSAM ACCTDAT updates in COACTUPC/COPAUA0C
+  #   Enables event-driven downstream processing
+  # ---------------------------------------------------------------------------
+  carddemo.account.updated:
+    name: carddemo.account.updated
+    partitions: 6
+    replication-factor: 3
+    retention-ms: 604800000        # 7 days
+    cleanup-policy: compact
+    min-insync-replicas: 2
+    max-message-bytes: 1048576
+    compression-type: lz4
+    acks: all
+    min-compaction-lag-ms: 3600000 # 1 hour before compaction
+    description: >
+      Account state change events emitted after balance updates.
+      Uses log compaction to retain latest state per accountId.
+      Key: accountId. Value: AccountUpdatedEvent (Avro).

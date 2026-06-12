@@ -1,0 +1,116 @@
+{
+  "type": "record",
+  "name": "AuthorizationRequest",
+  "namespace": "com.carddemo.kafka.schema",
+  "doc": "Authorization request event. Maps from COBOL copybook CCPAURQY (PENDING-AUTH-REQUEST) used by COPAUA0C via MQ request queue.",
+  "fields": [
+    {
+      "name": "authDate",
+      "type": "string",
+      "doc": "Authorization date (YYMMDD). Maps from PA-RQ-AUTH-DATE PIC X(06)."
+    },
+    {
+      "name": "authTime",
+      "type": "string",
+      "doc": "Authorization time (HHMMSS). Maps from PA-RQ-AUTH-TIME PIC X(06)."
+    },
+    {
+      "name": "cardNumber",
+      "type": "string",
+      "doc": "Card number. Maps from PA-RQ-CARD-NUM PIC X(16)."
+    },
+    {
+      "name": "authType",
+      "type": "string",
+      "doc": "Authorization type code. Maps from PA-RQ-AUTH-TYPE PIC X(04)."
+    },
+    {
+      "name": "cardExpiryDate",
+      "type": "string",
+      "doc": "Card expiry (YYMM). Maps from PA-RQ-CARD-EXPIRY-DATE PIC X(04)."
+    },
+    {
+      "name": "messageType",
+      "type": "string",
+      "doc": "Message type code. Maps from PA-RQ-MESSAGE-TYPE PIC X(06)."
+    },
+    {
+      "name": "messageSource",
+      "type": "string",
+      "doc": "Message source identifier. Maps from PA-RQ-MESSAGE-SOURCE PIC X(06)."
+    },
+    {
+      "name": "processingCode",
+      "type": "int",
+      "doc": "Processing code. Maps from PA-RQ-PROCESSING-CODE PIC 9(06)."
+    },
+    {
+      "name": "transactionAmount",
+      "type": {
+        "type": "bytes",
+        "logicalType": "decimal",
+        "precision": 12,
+        "scale": 2
+      },
+      "doc": "Transaction amount. Maps from PA-RQ-TRANSACTION-AMT PIC +9(10).99."
+    },
+    {
+      "name": "merchantCategoryCode",
+      "type": "string",
+      "doc": "Merchant category code (MCC). Maps from PA-RQ-MERCHANT-CATAGORY-CODE PIC X(04)."
+    },
+    {
+      "name": "acquirerCountryCode",
+      "type": "string",
+      "doc": "Acquirer country code. Maps from PA-RQ-ACQR-COUNTRY-CODE PIC X(03)."
+    },
+    {
+      "name": "posEntryMode",
+      "type": "int",
+      "doc": "POS entry mode. Maps from PA-RQ-POS-ENTRY-MODE PIC 9(02)."
+    },
+    {
+      "name": "merchantId",
+      "type": "string",
+      "doc": "Merchant identifier. Maps from PA-RQ-MERCHANT-ID PIC X(15)."
+    },
+    {
+      "name": "merchantName",
+      "type": "string",
+      "doc": "Merchant name. Maps from PA-RQ-MERCHANT-NAME PIC X(22)."
+    },
+    {
+      "name": "merchantCity",
+      "type": "string",
+      "doc": "Merchant city. Maps from PA-RQ-MERCHANT-CITY PIC X(13)."
+    },
+    {
+      "name": "merchantState",
+      "type": "string",
+      "doc": "Merchant state code. Maps from PA-RQ-MERCHANT-STATE PIC X(02)."
+    },
+    {
+      "name": "merchantZip",
+      "type": "string",
+      "doc": "Merchant ZIP code. Maps from PA-RQ-MERCHANT-ZIP PIC X(09)."
+    },
+    {
+      "name": "transactionId",
+      "type": "string",
+      "doc": "Unique transaction identifier. Maps from PA-RQ-TRANSACTION-ID PIC X(15)."
+    },
+    {
+      "name": "correlationId",
+      "type": "string",
+      "doc": "Correlation ID for request-reply matching. Replaces MQ MQMD-CORRELID PIC X(24)."
+    },
+    {
+      "name": "requestTimestamp",
+      "type": {
+        "type": "long",
+        "logicalType": "timestamp-millis"
+      },
+      "doc": "Event timestamp in epoch milliseconds."
+    }
+  ]
+}
